@@ -2,6 +2,7 @@ import { useState } from "react";
 import AuthForm from "./components/AuthForm";
 import CandidatoDashboard from "./components/CandidatoDashboard";
 import EmpresaDashboard from "./components/EmpresaDashboard";
+import Logo from "./components/logo";
 
 export default function App() {
   const [usuario, setUsuario] = useState(() => {
@@ -31,8 +32,8 @@ export default function App() {
     <div>
       <header className="navbar">
         <div className="brand">
-          <h1>TalentoSinBarreras</h1>
-          <span>Plataforma de Empleabilidad Inclusiva • ODS 8 y ODS 10</span>
+            <Logo />
+          <h1>Talento sin barreras</h1>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
