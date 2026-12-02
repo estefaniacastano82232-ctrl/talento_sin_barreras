@@ -1,5 +1,5 @@
-/*
 
+/*
 import { useState, useEffect } from "react";
 import Logo from "./logo"
 
@@ -60,7 +60,6 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
         fontFamily: "system-ui, -apple-system, sans-serif",
       }}
     >
-      
       <header
         style={{
           backgroundColor: "#FFFFFF",
@@ -108,7 +107,6 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
       </header>
 
       <main style={{ maxWidth: "1080px", margin: "0 auto", padding: "48px 24px" }}>
-        {/* Sección Principal */
         <section style={{ textAlign: "center", maxWidth: "760px", margin: "0 auto 40px auto" }}>
           <span
             style={{
@@ -176,7 +174,6 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
           </div>
         </section>
 
-        {/* Carrusel de Imágenes */}
         <section
           aria-label="Galería de inclusión laboral"
           style={{
@@ -206,7 +203,6 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
             />
           )}
 
-          {/* Degradado inferior para legibilidad */}
           <div
             style={{
               position: "absolute",
@@ -244,7 +240,6 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
             </p>
           </div>
 
-          {/* Botón Anterior */}
           <button
             onClick={irAnterior}
             aria-label="Imagen anterior"
@@ -270,7 +265,6 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
             ‹
           </button>
 
-          {/* Botón Siguiente */}
           <button
             onClick={irSiguiente}
             aria-label="Imagen siguiente"
@@ -296,7 +290,6 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
             ›
           </button>
 
-          {/* Puntos indicadores */}
           <div
             style={{
               position: "absolute",
@@ -326,7 +319,6 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
           </div>
         </section>
 
-        {/* Tarjetas de Enfoques de Inclusión */}
         <section style={{ marginBottom: "56px" }}>
           <h2 style={{ textAlign: "center", fontSize: "1.5rem", fontWeight: 700, marginBottom: "28px" }}>
             ¿A quiénes impulsamos?
@@ -363,7 +355,6 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
           </div>
         </section>
 
-        {/* Impacto ODS */}
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "20px" }}>
           <div style={{ backgroundColor: "#EFF6FF", padding: "24px", borderRadius: "12px", border: "1px solid #BFDBFE" }}>
             <strong style={{ color: "#1E3A8A", fontSize: "0.9rem" }}>ODS 8</strong>
@@ -381,11 +372,12 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
             </p>
           </div>
         </section>
-     /*
-     </main>
+      </main>
     </div>
   );
-}*/
+}
+*/
+
 
 import { useState, useEffect } from "react";
 import Logo from "./logo";
