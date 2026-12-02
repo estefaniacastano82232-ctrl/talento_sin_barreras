@@ -33,7 +33,7 @@ body {
 
 /* Barra superior */
 .navbar {
-  background-color: var(--surface);
+  background-color:lightblue;
   border-bottom: 1px solid var(--border);
   padding: 1rem 1.5rem;
   display: flex;
