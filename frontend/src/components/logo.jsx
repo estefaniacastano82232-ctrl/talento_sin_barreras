@@ -1,11 +1,18 @@
-export default function Logo({ className = "" }) {
+export default function Logo() {
   return (
-    <div className={`inline-flex items-center gap-3 select-none ${className}`}>
+    <div
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "10px",
+        userSelect: "none",
+      }}
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 200 135"
         fill="none"
-        className="h-10 w-auto shrink-0"
+        style={{ height: "38px", width: "auto", flexShrink: 0 }}
         aria-hidden="true"
       >
         <defs>
@@ -31,9 +38,9 @@ export default function Logo({ className = "" }) {
         <rect x="147" y="103" width="8" height="21" fill="#0D9488" />
       </svg>
 
-      <span className="text-xl tracking-tight leading-none">
-        <strong className="font-extrabold text-[#1E3A8A]">Talento</strong>
-        <span className="font-medium text-[#0D9488]">SinBarreras</span>
+      <span style={{ fontSize: "1.25rem", letterSpacing: "-0.02em", lineHeight: 1 }}>
+        <strong style={{ fontWeight: 800, color: "#1E3A8A" }}>Talento</strong>
+        <span style={{ fontWeight: 600, color: "#0D9488" }}>SinBarreras</span>
       </span>
     </div>
   );

@@ -3,6 +3,7 @@ import AuthForm from "./components/AuthForm";
 import CandidatoDashboard from "./components/CandidatoDashboard";
 import EmpresaDashboard from "./components/EmpresaDashboard";
 import Logo from "./components/logo";
+import LandingPage from "./components/LandingPage";
 
 export default function App() {
   const [usuario, setUsuario] = useState(() => {
@@ -20,6 +21,17 @@ export default function App() {
     localStorage.removeItem("tsb_usuario");
   };
 
+    const [mostrarAcceso, setMostrarAcceso] = useState(false);
+
+    if (!usuario && !mostrarAcceso) {
+    return (
+      <LandingPage
+        onIrALogin={() => setMostrarAcceso(true)}
+        onIrARegistro={() => setMostrarAcceso(true)}
+      />
+    );
+  }
+  
   if (!usuario) {
     return (
       <main className="container">
@@ -33,7 +45,7 @@ export default function App() {
       <header className="navbar">
         <div className="brand">
             <Logo />
-          <h1>Talento sin barreras</h1>
+         
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
