@@ -31,6 +31,7 @@ const SLIDES = [
 export default function LandingPage({ onIrALogin, onIrARegistro }) {
   const [indiceActual, setIndiceActual] = useState(0);
   const [imagenesConError, setImagenesConError] = useState({});
+  const [tarjetaActiva, setTarjetaActiva] = useState(null);
 
   useEffect(() => {
     const intervalo = setInterval(() => {
@@ -49,18 +50,32 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
 
   const slideActual = SLIDES[indiceActual];
 
+  const estiloTarjeta = (id, colorBorde) => ({
+    backgroundColor: "#FFFFFF",
+    padding: "26px",
+    borderRadius: "14px",
+    border: "1px solid #E2E8F0",
+    borderTop: `4px solid ${colorBorde}`,
+    boxShadow:
+      tarjetaActiva === id
+        ? "0 16px 32px rgba(15, 23, 42, 0.12)"
+        : "0 6px 18px rgba(15, 23, 42, 0.05)",
+    transform: tarjetaActiva === id ? "translateY(-6px)" : "translateY(0)",
+    transition: "all 0.25s ease",
+  });
+
   return (
     <div
       style={{
         minHeight: "100vh",
         backgroundColor: "#F8FAFC",
         backgroundImage:
-          "radial-gradient(circle at 50% 0%, rgba(13, 148, 136, 0.08) 0%, rgba(30, 58, 138, 0.04) 35%, transparent 70%)",
+          "radial-gradient(circle at 50% 0%, rgba(13, 148, 136, 0.09) 0%, rgba(30, 58, 138, 0.04) 35%, transparent 70%)",
         color: "#0F172A",
         fontFamily: "system-ui, -apple-system, sans-serif",
       }}
     >
-      {/* Barra de navegación fija con efecto cristal */}
+      {/* Barra de navegación fija con efecto cristal y anclas */}
       <header
         style={{
           position: "sticky",
@@ -78,6 +93,18 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
         }}
       >
         <Logo />
+
+        <nav style={{ display: "flex", gap: "24px", alignItems: "center", flexWrap: "wrap" }}>
+          <a href="#enfoques" style={{ textDecoration: "none", color: "#475569", fontWeight: 600, fontSize: "0.95rem" }}>
+            Enfoques
+          </a>
+          <a href="#como-funciona" style={{ textDecoration: "none", color: "#475569", fontWeight: 600, fontSize: "0.95rem" }}>
+            ¿Cómo funciona?
+          </a>
+          <a href="#ods" style={{ textDecoration: "none", color: "#475569", fontWeight: 600, fontSize: "0.95rem" }}>
+            Impacto ODS
+          </a>
+        </nav>
 
         <div style={{ display: "flex", gap: "12px" }}>
           <button
@@ -114,7 +141,7 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
 
       <main style={{ maxWidth: "1080px", margin: "0 auto", padding: "52px 24px 32px 24px" }}>
         {/* Sección Principal */}
-        <section style={{ textAlign: "center", maxWidth: "780px", margin: "0 auto 44px auto" }}>
+        <section style={{ textAlign: "center", maxWidth: "780px", margin: "0 auto 36px auto" }}>
           <span
             style={{
               display: "inline-flex",
@@ -200,6 +227,39 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
             >
               Ya tengo una cuenta
             </button>
+          </div>
+        </section>
+
+        {/* Franja de Indicadores Clave */}
+        <section
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: "16px",
+            backgroundColor: "#FFFFFF",
+            border: "1px solid #E2E8F0",
+            borderRadius: "14px",
+            padding: "20px 24px",
+            marginBottom: "44px",
+            boxShadow: "0 4px 14px rgba(15, 23, 42, 0.04)",
+            textAlign: "center",
+          }}
+        >
+          <div>
+            <div style={{ fontSize: "1.45rem", fontWeight: 800, color: "#1E3A8A" }}>4 Enfoques</div>
+            <div style={{ fontSize: "0.88rem", color: "#64748B", fontWeight: 500 }}>De inclusión prioritaria</div>
+          </div>
+          <div>
+            <div style={{ fontSize: "1.45rem", fontWeight: 800, color: "#0D9488" }}>100% Digital</div>
+            <div style={{ fontSize: "0.88rem", color: "#64748B", fontWeight: 500 }}>Postulación sin intermediarios</div>
+          </div>
+          <div>
+            <div style={{ fontSize: "1.45rem", fontWeight: 800, color: "#0F766E" }}>Tiempo Real</div>
+            <div style={{ fontSize: "0.88rem", color: "#64748B", fontWeight: 500 }}>Estado de cada candidatura</div>
+          </div>
+          <div>
+            <div style={{ fontSize: "1.45rem", fontWeight: 800, color: "#1E3A8A" }}>ODS 8 y 10</div>
+            <div style={{ fontSize: "0.88rem", color: "#64748B", fontWeight: 500 }}>Impacto social medible</div>
           </div>
         </section>
 
@@ -351,8 +411,8 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
           </div>
         </section>
 
-        {/* Tarjetas de Enfoques de Inclusión con íconos SVG y acento superior */}
-        <section style={{ marginBottom: "64px" }}>
+        {/* Tarjetas de Enfoques de Inclusión con íconos SVG y efecto hover */}
+        <section id="enfoques" style={{ marginBottom: "64px", scrollMarginTop: "90px" }}>
           <div style={{ textAlign: "center", marginBottom: "32px" }}>
             <span
               style={{
@@ -371,7 +431,11 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(235px, 1fr))", gap: "22px" }}>
-            <div style={{ backgroundColor: "#FFFFFF", padding: "26px", borderRadius: "14px", border: "1px solid #E2E8F0", borderTop: "4px solid #1E3A8A", boxShadow: "0 6px 18px rgba(15, 23, 42, 0.05)" }}>
+            <div
+              onMouseEnter={() => setTarjetaActiva(1)}
+              onMouseLeave={() => setTarjetaActiva(null)}
+              style={estiloTarjeta(1, "#1E3A8A")}
+            >
               <div style={{ width: "44px", height: "44px", borderRadius: "10px", backgroundColor: "#EFF6FF", color: "#1E3A8A", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="8" r="5" />
@@ -384,7 +448,11 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
               </p>
             </div>
 
-            <div style={{ backgroundColor: "#FFFFFF", padding: "26px", borderRadius: "14px", border: "1px solid #E2E8F0", borderTop: "4px solid #0D9488", boxShadow: "0 6px 18px rgba(15, 23, 42, 0.05)" }}>
+            <div
+              onMouseEnter={() => setTarjetaActiva(2)}
+              onMouseLeave={() => setTarjetaActiva(null)}
+              style={estiloTarjeta(2, "#0D9488")}
+            >
               <div style={{ width: "44px", height: "44px", borderRadius: "10px", backgroundColor: "#F0FDFA", color: "#0D9488", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="12" r="10" />
@@ -398,7 +466,11 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
               </p>
             </div>
 
-            <div style={{ backgroundColor: "#FFFFFF", padding: "26px", borderRadius: "14px", border: "1px solid #E2E8F0", borderTop: "4px solid #E11D48", boxShadow: "0 6px 18px rgba(15, 23, 42, 0.05)" }}>
+            <div
+              onMouseEnter={() => setTarjetaActiva(3)}
+              onMouseLeave={() => setTarjetaActiva(null)}
+              style={estiloTarjeta(3, "#E11D48")}
+            >
               <div style={{ width: "44px", height: "44px", borderRadius: "10px", backgroundColor: "#FFF1F2", color: "#E11D48", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
@@ -410,7 +482,11 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
               </p>
             </div>
 
-            <div style={{ backgroundColor: "#FFFFFF", padding: "26px", borderRadius: "14px", border: "1px solid #E2E8F0", borderTop: "4px solid #0F766E", boxShadow: "0 6px 18px rgba(15, 23, 42, 0.05)" }}>
+            <div
+              onMouseEnter={() => setTarjetaActiva(4)}
+              onMouseLeave={() => setTarjetaActiva(null)}
+              style={estiloTarjeta(4, "#0F766E")}
+            >
               <div style={{ width: "44px", height: "44px", borderRadius: "10px", backgroundColor: "#ECFDF5", color: "#0F766E", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
@@ -427,6 +503,7 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
 
         {/* Sección Visual: Flujo en 3 pasos */}
         <section
+          id="como-funciona"
           style={{
             backgroundColor: "#FFFFFF",
             borderRadius: "18px",
@@ -434,6 +511,7 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
             padding: "36px 28px",
             marginBottom: "64px",
             boxShadow: "0 8px 24px rgba(15, 23, 42, 0.04)",
+            scrollMarginTop: "90px",
           }}
         >
           <div style={{ textAlign: "center", marginBottom: "32px" }}>
@@ -487,7 +565,16 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
         </section>
 
         {/* Impacto ODS */}
-        <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "22px", marginBottom: "64px" }}>
+        <section
+          id="ods"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+            gap: "22px",
+            marginBottom: "64px",
+            scrollMarginTop: "90px",
+          }}
+        >
           <div style={{ background: "linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)", padding: "28px", borderRadius: "14px", border: "1px solid #BFDBFE", borderLeft: "6px solid #1E3A8A" }}>
             <span style={{ display: "inline-block", backgroundColor: "#1E3A8A", color: "#FFFFFF", fontWeight: 700, fontSize: "0.8rem", padding: "4px 10px", borderRadius: "999px" }}>
               ODS 8
