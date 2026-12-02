@@ -54,16 +54,22 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
       style={{
         minHeight: "100vh",
         backgroundColor: "#F8FAFC",
+        backgroundImage:
+          "radial-gradient(circle at 50% 0%, rgba(13, 148, 136, 0.08) 0%, rgba(30, 58, 138, 0.04) 35%, transparent 70%)",
         color: "#0F172A",
         fontFamily: "system-ui, -apple-system, sans-serif",
       }}
     >
-      {/* Barra de navegación */}
+      {/* Barra de navegación fija con efecto cristal */}
       <header
         style={{
-          backgroundColor: "#FFFFFF",
+          position: "sticky",
+          top: 0,
+          zIndex: 50,
+          backgroundColor: "rgba(255, 255, 255, 0.92)",
+          backdropFilter: "blur(10px)",
           borderBottom: "1px solid #E2E8F0",
-          padding: "16px 32px",
+          padding: "14px 32px",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
@@ -106,32 +112,43 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
         </div>
       </header>
 
-      <main style={{ maxWidth: "1080px", margin: "0 auto", padding: "48px 24px" }}>
+      <main style={{ maxWidth: "1080px", margin: "0 auto", padding: "52px 24px 32px 24px" }}>
         {/* Sección Principal */}
-        <section style={{ textAlign: "center", maxWidth: "760px", margin: "0 auto 40px auto" }}>
+        <section style={{ textAlign: "center", maxWidth: "780px", margin: "0 auto 44px auto" }}>
           <span
             style={{
-              display: "inline-block",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
               backgroundColor: "#CCFBF1",
               color: "#0F766E",
               fontWeight: 700,
               fontSize: "0.85rem",
-              padding: "6px 14px",
+              padding: "6px 16px",
               borderRadius: "999px",
-              marginBottom: "16px",
+              border: "1px solid #99F6E4",
+              marginBottom: "18px",
             }}
           >
+            <span
+              style={{
+                width: "8px",
+                height: "8px",
+                borderRadius: "50%",
+                backgroundColor: "#0D9488",
+              }}
+            />
             Plataforma de Empleabilidad Inclusiva · ODS 8 y ODS 10
           </span>
 
           <h1
             style={{
-              fontSize: "2.5rem",
+              fontSize: "2.65rem",
               fontWeight: 800,
-              lineHeight: 1.2,
-              margin: "0 0 16px 0",
+              lineHeight: 1.18,
+              margin: "0 0 18px 0",
               color: "#0F172A",
-              letterSpacing: "-0.02em",
+              letterSpacing: "-0.025em",
             }}
           >
             Conectamos talento diverso con empresas aliadas,{" "}
@@ -146,7 +163,7 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
             </span>
           </h1>
 
-          <p style={{ fontSize: "1.1rem", color: "#475569", lineHeight: 1.6, margin: "0 0 28px 0" }}>
+          <p style={{ fontSize: "1.12rem", color: "#475569", lineHeight: 1.65, margin: "0 0 30px 0" }}>
             <strong>TalentoSinBarreras</strong> es un puente digital diseñado para eliminar los obstáculos en el acceso al trabajo formal, impulsando oportunidades reales según las habilidades y el potencial de cada persona.
           </p>
 
@@ -154,15 +171,15 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
             <button
               onClick={onIrARegistro}
               style={{
-                padding: "14px 28px",
+                padding: "14px 30px",
                 borderRadius: "10px",
                 border: "none",
-                backgroundColor: "#0D9488",
+                background: "linear-gradient(135deg, #0D9488 0%, #0F766E 100%)",
                 color: "#FFFFFF",
                 fontSize: "1rem",
                 fontWeight: 700,
                 cursor: "pointer",
-                boxShadow: "0 8px 20px rgba(13, 148, 136, 0.28)",
+                boxShadow: "0 10px 22px rgba(13, 148, 136, 0.28)",
               }}
             >
               Crear cuenta gratuita →
@@ -170,14 +187,15 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
             <button
               onClick={onIrALogin}
               style={{
-                padding: "14px 28px",
+                padding: "14px 30px",
                 borderRadius: "10px",
-                border: "1px solid #1E3A8A",
+                border: "1px solid #CBD5E1",
                 backgroundColor: "#FFFFFF",
                 color: "#1E3A8A",
                 fontSize: "1rem",
                 fontWeight: 700,
                 cursor: "pointer",
+                boxShadow: "0 4px 10px rgba(15, 23, 42, 0.04)",
               }}
             >
               Ya tengo una cuenta
@@ -191,11 +209,11 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
           style={{
             position: "relative",
             width: "100%",
-            height: "420px",
-            borderRadius: "16px",
+            height: "430px",
+            borderRadius: "18px",
             overflow: "hidden",
-            marginBottom: "56px",
-            boxShadow: "0 16px 36px rgba(15, 23, 42, 0.14)",
+            marginBottom: "64px",
+            boxShadow: "0 20px 40px rgba(15, 23, 42, 0.15)",
             background: slideActual.degradadoFallback,
           }}
         >
@@ -220,11 +238,11 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.35) 55%, rgba(15, 23, 42, 0.05) 100%)",
+                "linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.35) 55%, rgba(15, 23, 42, 0.05) 100%)",
               display: "flex",
               flexDirection: "column",
               justifyContent: "flex-end",
-              padding: "32px 48px 44px 48px",
+              padding: "32px 48px 46px 48px",
               color: "#FFFFFF",
             }}
           >
@@ -243,11 +261,11 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
               {slideActual.etiqueta}
             </span>
 
-            <h2 style={{ fontSize: "1.75rem", fontWeight: 800, margin: "0 0 8px 0" }}>
+            <h2 style={{ fontSize: "1.8rem", fontWeight: 800, margin: "0 0 8px 0" }}>
               {slideActual.titulo}
             </h2>
 
-            <p style={{ fontSize: "1rem", color: "#E2E8F0", maxWidth: "680px", margin: 0, lineHeight: 1.5 }}>
+            <p style={{ fontSize: "1rem", color: "#E2E8F0", maxWidth: "680px", margin: 0, lineHeight: 1.55 }}>
               {slideActual.descripcion}
             </p>
           </div>
@@ -260,11 +278,11 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
               top: "50%",
               left: "16px",
               transform: "translateY(-50%)",
-              width: "40px",
-              height: "40px",
+              width: "42px",
+              height: "42px",
               borderRadius: "50%",
               border: "none",
-              backgroundColor: "rgba(255, 255, 255, 0.88)",
+              backgroundColor: "rgba(255, 255, 255, 0.92)",
               color: "#0F172A",
               fontSize: "1.4rem",
               fontWeight: 700,
@@ -272,6 +290,7 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
+              boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
             }}
           >
             ‹
@@ -285,11 +304,11 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
               top: "50%",
               right: "16px",
               transform: "translateY(-50%)",
-              width: "40px",
-              height: "40px",
+              width: "42px",
+              height: "42px",
               borderRadius: "50%",
               border: "none",
-              backgroundColor: "rgba(255, 255, 255, 0.88)",
+              backgroundColor: "rgba(255, 255, 255, 0.92)",
               color: "#0F172A",
               fontSize: "1.4rem",
               fontWeight: 700,
@@ -297,6 +316,7 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
+              boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
             }}
           >
             ›
@@ -318,7 +338,7 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
                 onClick={() => setIndiceActual(idx)}
                 aria-label={`Ir a diapositiva ${idx + 1}`}
                 style={{
-                  width: idx === indiceActual ? "24px" : "10px",
+                  width: idx === indiceActual ? "26px" : "10px",
                   height: "10px",
                   borderRadius: "999px",
                   border: "none",
@@ -331,57 +351,159 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
           </div>
         </section>
 
-        {/* Tarjetas de Enfoques de Inclusión con acento superior */}
-        <section style={{ marginBottom: "56px" }}>
-          <h2 style={{ textAlign: "center", fontSize: "1.6rem", fontWeight: 800, marginBottom: "28px" }}>
-            ¿A quiénes impulsamos?
-          </h2>
+        {/* Tarjetas de Enfoques de Inclusión con íconos SVG y acento superior */}
+        <section style={{ marginBottom: "64px" }}>
+          <div style={{ textAlign: "center", marginBottom: "32px" }}>
+            <span
+              style={{
+                color: "#0D9488",
+                fontWeight: 700,
+                fontSize: "0.85rem",
+                textTransform: "uppercase",
+                letterSpacing: "0.06em",
+              }}
+            >
+              Inclusión con propósito
+            </span>
+            <h2 style={{ fontSize: "1.75rem", fontWeight: 800, margin: "6px 0 0 0", color: "#0F172A" }}>
+              ¿A quiénes impulsamos?
+            </h2>
+          </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "20px" }}>
-            <div style={{ backgroundColor: "#FFFFFF", padding: "24px", borderRadius: "12px", border: "1px solid #E2E8F0", borderTop: "4px solid #1E3A8A", boxShadow: "0 4px 12px rgba(15, 23, 42, 0.04)" }}>
-              <h3 style={{ margin: "0 0 8px 0", color: "#1E3A8A" }}>Talento Senior y Adulto Mayor</h3>
-              <p style={{ margin: 0, color: "#475569", lineHeight: 1.5 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(235px, 1fr))", gap: "22px" }}>
+            <div style={{ backgroundColor: "#FFFFFF", padding: "26px", borderRadius: "14px", border: "1px solid #E2E8F0", borderTop: "4px solid #1E3A8A", boxShadow: "0 6px 18px rgba(15, 23, 42, 0.05)" }}>
+              <div style={{ width: "44px", height: "44px", borderRadius: "10px", backgroundColor: "#EFF6FF", color: "#1E3A8A", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="8" r="5" />
+                  <path d="M20 21a8 8 0 0 0-16 0" />
+                </svg>
+              </div>
+              <h3 style={{ margin: "0 0 8px 0", color: "#1E3A8A", fontSize: "1.1rem" }}>Talento Senior y Adulto Mayor</h3>
+              <p style={{ margin: 0, color: "#475569", lineHeight: 1.55, fontSize: "0.95rem" }}>
                 Oportunidades que valoran la experiencia, el conocimiento acumulado y la estabilidad profesional sin límite de edad.
               </p>
             </div>
 
-            <div style={{ backgroundColor: "#FFFFFF", padding: "24px", borderRadius: "12px", border: "1px solid #E2E8F0", borderTop: "4px solid #0D9488", boxShadow: "0 4px 12px rgba(15, 23, 42, 0.04)" }}>
-              <h3 style={{ margin: "0 0 8px 0", color: "#0D9488" }}>Comunidades Indígenas</h3>
-              <p style={{ margin: 0, color: "#475569", lineHeight: 1.5 }}>
+            <div style={{ backgroundColor: "#FFFFFF", padding: "26px", borderRadius: "14px", border: "1px solid #E2E8F0", borderTop: "4px solid #0D9488", boxShadow: "0 6px 18px rgba(15, 23, 42, 0.05)" }}>
+              <div style={{ width: "44px", height: "44px", borderRadius: "10px", backgroundColor: "#F0FDFA", color: "#0D9488", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </div>
+              <h3 style={{ margin: "0 0 8px 0", color: "#0D9488", fontSize: "1.1rem" }}>Comunidades Indígenas</h3>
+              <p style={{ margin: 0, color: "#475569", lineHeight: 1.55, fontSize: "0.95rem" }}>
                 Integración laboral respetuosa de la diversidad cultural, brindando acceso equitativo al empleo formal.
               </p>
             </div>
 
-            <div style={{ backgroundColor: "#FFFFFF", padding: "24px", borderRadius: "12px", border: "1px solid #E2E8F0", borderTop: "4px solid #E11D48", boxShadow: "0 4px 12px rgba(15, 23, 42, 0.04)" }}>
-              <h3 style={{ margin: "0 0 8px 0", color: "#E11D48" }}>Accesibilidad y Movilidad</h3>
-              <p style={{ margin: 0, color: "#475569", lineHeight: 1.5 }}>
+            <div style={{ backgroundColor: "#FFFFFF", padding: "26px", borderRadius: "14px", border: "1px solid #E2E8F0", borderTop: "4px solid #E11D48", boxShadow: "0 6px 18px rgba(15, 23, 42, 0.05)" }}>
+              <div style={{ width: "44px", height: "44px", borderRadius: "10px", backgroundColor: "#FFF1F2", color: "#E11D48", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </div>
+              <h3 style={{ margin: "0 0 8px 0", color: "#E11D48", fontSize: "1.1rem" }}>Accesibilidad y Movilidad</h3>
+              <p style={{ margin: 0, color: "#475569", lineHeight: 1.55, fontSize: "0.95rem" }}>
                 Puestos adaptados y modalidades flexibles para personas con movilidad reducida o discapacidad.
               </p>
             </div>
 
-            <div style={{ backgroundColor: "#FFFFFF", padding: "24px", borderRadius: "12px", border: "1px solid #E2E8F0", borderTop: "4px solid #0F766E", boxShadow: "0 4px 12px rgba(15, 23, 42, 0.04)" }}>
-              <h3 style={{ margin: "0 0 8px 0", color: "#0F766E" }}>Primer Empleo y Hogar</h3>
-              <p style={{ margin: 0, color: "#475569", lineHeight: 1.5 }}>
+            <div style={{ backgroundColor: "#FFFFFF", padding: "26px", borderRadius: "14px", border: "1px solid #E2E8F0", borderTop: "4px solid #0F766E", boxShadow: "0 6px 18px rgba(15, 23, 42, 0.05)" }}>
+              <div style={{ width: "44px", height: "44px", borderRadius: "10px", backgroundColor: "#ECFDF5", color: "#0F766E", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              </div>
+              <h3 style={{ margin: "0 0 8px 0", color: "#0F766E", fontSize: "1.1rem" }}>Primer Empleo y Hogar</h3>
+              <p style={{ margin: 0, color: "#475569", lineHeight: 1.55, fontSize: "0.95rem" }}>
                 Vacantes inclusivas para jóvenes sin experiencia previa y mujeres cabeza de hogar en busca de autonomía.
               </p>
             </div>
           </div>
         </section>
 
+        {/* Sección Visual: Flujo en 3 pasos */}
+        <section
+          style={{
+            backgroundColor: "#FFFFFF",
+            borderRadius: "18px",
+            border: "1px solid #E2E8F0",
+            padding: "36px 28px",
+            marginBottom: "64px",
+            boxShadow: "0 8px 24px rgba(15, 23, 42, 0.04)",
+          }}
+        >
+          <div style={{ textAlign: "center", marginBottom: "32px" }}>
+            <span
+              style={{
+                color: "#1E3A8A",
+                fontWeight: 700,
+                fontSize: "0.85rem",
+                textTransform: "uppercase",
+                letterSpacing: "0.06em",
+              }}
+            >
+              Proceso transparente
+            </span>
+            <h2 style={{ fontSize: "1.65rem", fontWeight: 800, margin: "6px 0 0 0", color: "#0F172A" }}>
+              ¿Cómo funciona TalentoSinBarreras?
+            </h2>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "24px" }}>
+            <div style={{ padding: "20px", borderRadius: "12px", backgroundColor: "#F8FAFC", border: "1px solid #E2E8F0" }}>
+              <span style={{ display: "inline-block", backgroundColor: "#1E3A8A", color: "#FFFFFF", fontWeight: 800, fontSize: "0.85rem", padding: "4px 10px", borderRadius: "6px", marginBottom: "12px" }}>
+                PASO 01
+              </span>
+              <h3 style={{ margin: "0 0 8px 0", fontSize: "1.08rem", color: "#0F172A" }}>Crea tu cuenta según tu rol</h3>
+              <p style={{ margin: 0, color: "#475569", fontSize: "0.94rem", lineHeight: 1.55 }}>
+                Regístrate como <strong>Candidato</strong> destacando tus habilidades o como <strong>Empresa</strong> aliada comprometida con la inclusión.
+              </p>
+            </div>
+
+            <div style={{ padding: "20px", borderRadius: "12px", backgroundColor: "#F8FAFC", border: "1px solid #E2E8F0" }}>
+              <span style={{ display: "inline-block", backgroundColor: "#0D9488", color: "#FFFFFF", fontWeight: 800, fontSize: "0.85rem", padding: "4px 10px", borderRadius: "6px", marginBottom: "12px" }}>
+                PASO 02
+              </span>
+              <h3 style={{ margin: "0 0 8px 0", fontSize: "1.08rem", color: "#0F172A" }}>Explora o publica vacantes</h3>
+              <p style={{ margin: 0, color: "#475569", fontSize: "0.94rem", lineHeight: 1.55 }}>
+                Filtra ofertas con ajustes razonables, modalidades flexibles y enfoque diferencial, y postúlate con un mensaje directo.
+              </p>
+            </div>
+
+            <div style={{ padding: "20px", borderRadius: "12px", backgroundColor: "#F8FAFC", border: "1px solid #E2E8F0" }}>
+              <span style={{ display: "inline-block", backgroundColor: "#0F766E", color: "#FFFFFF", fontWeight: 800, fontSize: "0.85rem", padding: "4px 10px", borderRadius: "6px", marginBottom: "12px" }}>
+                PASO 03
+              </span>
+              <h3 style={{ margin: "0 0 8px 0", fontSize: "1.08rem", color: "#0F172A" }}>Seguimiento en tiempo real</h3>
+              <p style={{ margin: 0, color: "#475569", fontSize: "0.94rem", lineHeight: 1.55 }}>
+                Las empresas gestionan cada postulación y los candidatos visualizan al instante el estado de su proceso sin incertidumbre.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Impacto ODS */}
-        <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "20px", marginBottom: "56px" }}>
-          <div style={{ backgroundColor: "#EFF6FF", padding: "24px", borderRadius: "12px", border: "1px solid #BFDBFE" }}>
-            <strong style={{ color: "#1E3A8A", fontSize: "0.9rem" }}>ODS 8</strong>
-            <h3 style={{ margin: "6px 0 8px 0", color: "#1E3A8A" }}>Trabajo Decente y Crecimiento Económico</h3>
-            <p style={{ margin: 0, color: "#334155", lineHeight: 1.5 }}>
+        <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "22px", marginBottom: "64px" }}>
+          <div style={{ background: "linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)", padding: "28px", borderRadius: "14px", border: "1px solid #BFDBFE", borderLeft: "6px solid #1E3A8A" }}>
+            <span style={{ display: "inline-block", backgroundColor: "#1E3A8A", color: "#FFFFFF", fontWeight: 700, fontSize: "0.8rem", padding: "4px 10px", borderRadius: "999px" }}>
+              ODS 8
+            </span>
+            <h3 style={{ margin: "10px 0 8px 0", color: "#1E3A8A", fontSize: "1.2rem" }}>Trabajo Decente y Crecimiento Económico</h3>
+            <p style={{ margin: 0, color: "#334155", lineHeight: 1.55 }}>
               Facilitamos el encuentro directo entre empresas comprometidas y candidatos listos para aportar valor productivo.
             </p>
           </div>
 
-          <div style={{ backgroundColor: "#F0FDFA", padding: "24px", borderRadius: "12px", border: "1px solid #99F6E4" }}>
-            <strong style={{ color: "#0F766E", fontSize: "0.9rem" }}>ODS 10</strong>
-            <h3 style={{ margin: "6px 0 8px 0", color: "#0F766E" }}>Reducción de las Desigualdades</h3>
-            <p style={{ margin: 0, color: "#334155", lineHeight: 1.5 }}>
+          <div style={{ background: "linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%)", padding: "28px", borderRadius: "14px", border: "1px solid #99F6E4", borderLeft: "6px solid #0F766E" }}>
+            <span style={{ display: "inline-block", backgroundColor: "#0F766E", color: "#FFFFFF", fontWeight: 700, fontSize: "0.8rem", padding: "4px 10px", borderRadius: "999px" }}>
+              ODS 10
+            </span>
+            <h3 style={{ margin: "10px 0 8px 0", color: "#0F766E", fontSize: "1.2rem" }}>Reducción de las Desigualdades</h3>
+            <p style={{ margin: 0, color: "#334155", lineHeight: 1.55 }}>
               Promovemos procesos de selección transparentes basados en el talento y la motivación, cerrando brechas sociales.
             </p>
           </div>
@@ -390,23 +512,23 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
         {/* Cierre oscuro institucional */}
         <section
           style={{
-            background: "linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%)",
-            borderRadius: "16px",
-            padding: "36px 32px",
+            background: "linear-gradient(135deg, #0F172A 0%, #1E3A8A 65%, #0F766E 100%)",
+            borderRadius: "18px",
+            padding: "40px 36px",
             color: "#FFFFFF",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
             flexWrap: "wrap",
-            gap: "20px",
-            boxShadow: "0 12px 28px rgba(15, 23, 42, 0.16)",
+            gap: "24px",
+            boxShadow: "0 16px 32px rgba(15, 23, 42, 0.18)",
           }}
         >
           <div style={{ maxWidth: "620px" }}>
-            <h2 style={{ margin: "0 0 8px 0", fontSize: "1.5rem", fontWeight: 800 }}>
+            <h2 style={{ margin: "0 0 10px 0", fontSize: "1.6rem", fontWeight: 800 }}>
               Construyamos juntos un mercado laboral sin barreras
             </h2>
-            <p style={{ margin: 0, color: "#CBD5E1", lineHeight: 1.5 }}>
+            <p style={{ margin: 0, color: "#E2E8F0", lineHeight: 1.55, fontSize: "1rem" }}>
               Regístrate como candidato para postular a vacantes inclusivas o como empresa aliada para publicar oportunidades con impacto social.
             </p>
           </div>
@@ -414,7 +536,7 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
           <button
             onClick={onIrARegistro}
             style={{
-              padding: "14px 26px",
+              padding: "14px 28px",
               borderRadius: "10px",
               border: "none",
               backgroundColor: "#10B981",
@@ -422,12 +544,35 @@ export default function LandingPage({ onIrALogin, onIrARegistro }) {
               fontSize: "1rem",
               fontWeight: 800,
               cursor: "pointer",
+              boxShadow: "0 8px 20px rgba(16, 185, 129, 0.3)",
             }}
           >
             Empezar ahora →
           </button>
         </section>
       </main>
+
+      {/* Pie de página institucional */}
+      <footer
+        style={{
+          maxWidth: "1080px",
+          margin: "0 auto",
+          padding: "20px 24px 36px 24px",
+          borderTop: "1px solid #E2E8F0",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "12px",
+          color: "#64748B",
+          fontSize: "0.88rem",
+        }}
+      >
+        <span>
+          <strong>TalentoSinBarreras</strong> · Plataforma web de intermediación laboral inclusiva
+        </span>
+        <span>Alineado con ODS 8 y ODS 10 · 2026</span>
+      </footer>
     </div>
   );
 }
